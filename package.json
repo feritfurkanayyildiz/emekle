@@ -1,0 +1,14 @@
+{
+  "name": "emekle",
+  "version": "1.0.0",
+  "description": "Draw something. It gets up from the paper and learns to walk while you watch.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "test": "node --test",
+    "build": "node tools/build.mjs"
+  }
+}

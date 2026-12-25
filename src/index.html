@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Emekle</title>
+<meta name="description" content="Draw something. It gets up from the paper and learns to walk while you watch.">
+<meta name="theme-color" content="#58c4ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M5 27 9 9q7-8 14 0l4 18-6-1-2-7h-6l-2 7z' fill='%23ff8420' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='13' cy='12' r='3' fill='%23fff'/%3E%3Ccircle cx='19' cy='12' r='3' fill='%23fff'/%3E%3Ccircle cx='14' cy='12' r='1.4'/%3E%3Ccircle cx='20' cy='12' r='1.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="drawing">
+<canvas id="stage"></canvas>
+<canvas id="over" aria-hidden="true"></canvas>
+
+<h1 id="logo" aria-label="Emekle"><svg viewBox="0 0 236 64" aria-hidden="true" fill="none" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<g stroke="#fff" stroke-width="17"><path d="M36 12 12 13 13 51 37 50M13 31 31 30"/><path d="M52 51V28M52 36q7-10 13-7 4 2 4 9v13M69 38q7-11 13-9 5 2 5 10v12"/><path d="M103 40 125 37q0-10-10-10-13 1-13 13 0 12 13 12 6 0 10-4"/><path d="M140 10v41M160 27 141 41 162 51"/><path d="M176 9v36q0 7 6 6"/><path d="M198 40 220 37q0-10-10-10-13 1-13 13 0 12 13 12 6 0 10-4"/></g>
+<path stroke="#e63e3a" d="M36 12 12 13 13 51 37 50M13 31 31 30"/><path stroke="#ff8420" d="M52 51V28M52 36q7-10 13-7 4 2 4 9v13M69 38q7-11 13-9 5 2 5 10v12"/><path stroke="#2fa85a" d="M103 40 125 37q0-10-10-10-13 1-13 13 0 12 13 12 6 0 10-4"/><path stroke="#2b7fe0" d="M140 10v41M160 27 141 41 162 51"/><path stroke="#8450cf" d="M176 9v36q0 7 6 6"/><path stroke="#ff6eab" d="M198 40 220 37q0-10-10-10-13 1-13 13 0 12 13 12 6 0 10-4"/></svg></h1>
+
+<nav id="corner">
+  <button id="how" class="round" hidden><svg viewBox="0 0 24 24"><path d="M8.5 9a3.5 3.5 0 1 1 5 3.2c-1.1.6-1.5 1.2-1.5 2.3M12 18.2v.1"/></svg></button>
+  <button id="sound" class="round"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+  <button id="lang" class="round wide"></button>
+</nav>
+
+<section id="card" hidden aria-live="polite">
+  <div class="row"><strong id="count"></strong><canvas id="curve" width="260" height="84"></canvas></div>
+  <p id="mood"></p>
+  <button id="again" class="plain" hidden></button>
+</section>
+
+<ol id="places" hidden></ol>
+<div id="toast" role="status"></div>
+
+<div id="tools" hidden>
+  <div id="worlds" role="radiogroup"></div>
+  <span class="gap"></span>
+  <button id="cut"><svg viewBox="0 0 24 24"><circle cx="6" cy="17.5" r="3"/><circle cx="18" cy="17.5" r="3"/><path d="M8 15.3 17 3M16 15.3 7 3"/></svg><b></b></button>
+  <button id="race"><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h14v10H5M9.7 4v10M14.3 4v10M5 9h14"/></svg><b></b></button>
+  <button id="inside"><svg viewBox="0 0 24 24"><path d="M4 18 9 6l6 12 5-12M4 18h11M9 6h11"/></svg><b></b></button>
+  <button id="link"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 6 .4l3-3a4 4 0 0 0-5.7-5.7L12 7M14 10a4 4 0 0 0-6-.4l-3 3a4 4 0 0 0 5.7 5.7L12 17"/></svg><b></b></button>
+  <button id="new" class="main"><svg viewBox="0 0 24 24"><path d="m5 19 1-4L16.5 4.5l3 3L9 18z"/></svg><b></b></button>
+</div>
+
+<main id="desk">
+  <div class="say"><h2 id="ask"></h2><p id="then"></p></div>
+  <div id="sheet"><canvas id="paper" width="800" height="800"></canvas><span id="hint"></span></div>
+  <div id="tray">
+    <div id="crayons" role="radiogroup"></div>
+    <div id="pens"><button id="pen" class="tool"><svg viewBox="0 0 24 24"><path d="m5 19 1-4L16.5 4.5l3 3L9 18z"/></svg></button><button id="fill" class="tool"><svg viewBox="0 0 24 24"><path d="m4 12 8-8 7.5 7.5-6.5 6.5a2 2 0 0 1-3 0zM4 12h15"/><path d="M20.5 16.5q2 3 0 4-2-1 0-4z"/></svg></button><button id="undo" class="tool"><svg viewBox="0 0 24 24"><path d="M8 5 4 9l4 4M4 9h10a5 5 0 0 1 0 10h-4"/></svg></button><button id="clear" class="tool"><svg viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13"/></svg></button></div>
+    <button id="wake" class="main" disabled></button>
+  </div>
+  <div id="samples"><span></span><div></div></div>
+</main>
+
+<dialog id="book"><button id="shut" class="round"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <canvas id="film" width="1200" height="620"></canvas>
+  <div class="page"><h2></h2><p></p><div class="turn"><button id="prev" class="plain"></button><span id="dots"></span><button id="next" class="main"></button></div></div>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
