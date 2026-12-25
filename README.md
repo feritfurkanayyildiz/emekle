@@ -2,6 +2,8 @@
 
 <p align="center"><b>Draw something. It gets up from the paper and learns to walk while you watch.</b></p>
 
+<h3 align="center"><a href="https://emekle.feritfurkanayyildiz.workers.dev/">▶ Try it in your browser</a></h3>
+
 <p align="center"><img src="docs/emekle.webp" alt="A purple creature is drawn, gets up, stumbles, falls, is lifted by strings and learns to walk" width="100%"></p>
 
 This was recorded from the page, at its real speed. Nobody animated that creature, and nobody told it what a leg is.
@@ -11,15 +13,17 @@ Eight seconds after its first attempt it could walk.
 
 ## Try it
 
-Open [`dist/index.html`](dist/index.html) here on GitHub, press **Download raw file** at the top right, and open the file
-in your browser. That one file of about 230 KB is everything: nothing to install, no account, no server, no library. It
-works offline, and your drawings stay on your device. The browser needs WebGL 2.
+Open **[emekle.feritfurkanayyildiz.workers.dev](https://emekle.feritfurkanayyildiz.workers.dev/)**. There is nothing to install and no account, and
+your drawings stay on your device. The browser needs WebGL 2.
+
+The whole page is one file of about 230 KB without any library. To keep it and use it offline, open
+[`dist/index.html`](dist/index.html) here on GitHub and press **Download raw file** at the top right.
 
 - **Draw** a body with the crayons, or take one of the samples, and press **Bring it to life**.
 - **Touch the ground** and it comes. **Pick it up** and throw it.
 - **Teach it to run.**
 - **Copy the link.** The drawing travels inside the address, and whoever opens it watches it learn from the beginning.
-  For that the page has to be online somewhere. The link of a downloaded file only works on your own computer.
+  Copy it from the online page: the link of a downloaded file only works on your own computer.
 
 ### Cut off a leg
 
